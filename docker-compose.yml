@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  itecify-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: itecify-server
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+    volumes:
+      - ./projects:/app/projects
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - itecify-network
+
+networks:
+  itecify-network:
+    driver: bridge

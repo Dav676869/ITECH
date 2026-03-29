@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor - iTECify</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="editor-page">
+        <div class="editor-header">
+            <div class="header-left">
+                <h1>iTECify - Editor</h1>
+                <p id="projectInfo">Proiect: <span id="projectNameDisplay"></span></p>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="usernameDisplay">Utilizator</span>
+                </div>
+                <button class="header-btn" onclick="askGemini()">🧠 Gemini</button>
+                <button class="logout-btn" onclick="logout()">Ieșire</button>
+            </div>
+        </div>
+
+        <div class="editor-container">
+            <div class="editor-sidebar">
+                <div class="sidebar-section">
+                    <h3>Limbaj</h3>
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="cpp">C++</option>
+                        <option value="c">C</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="java">Java</option>
+                        <option value="csharp">C#</option>
+                    </select>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Utilizatori Conectați</h3>
+                    <ul id="usersList" class="users-list">
+                        <li>Se conectează...</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>Acțiuni</h3>
+                    <button class="action-btn" onclick="runCode()">▶️ Rulează</button>
+                    <button class="action-btn" onclick="saveCode()">💾 Salvează</button>
+                    <button class="action-btn" onclick="clearCode()">🧹 Șterge Tot</button>
+                    <button class="action-btn" onclick="downloadCode()">📥 Descarcă</button>
+                    <button class="action-btn" onclick="document.getElementById('loadCodeFile').click()">📁 Încarcă cod din fișier</button>
+                    <button class="action-btn" onclick="document.getElementById('loadInputFile').click()">📄 Încarcă input din fișier</button>
+                    <input id="loadCodeFile" type="file" accept=".c,.cpp,.py,.js,.java,.cs,.txt" onchange="loadCodeFromFile(event)" style="display:none;" />
+                    <input id="loadInputFile" type="file" accept=".txt" onchange="loadInputFromFile(event)" style="display:none;" />
+                </div>
+            </div>
+
+            <div class="editor-main">
+                <div class="editor-code-container">
+                    <div class="line-numbers" id="lineNumbers"></div>
+                    <textarea id="codeEditor" class="code-editor" spellcheck="false"></textarea>
+                </div>
+                <div class="editor-status">
+                    <span id="lineInfo">Linie: 1, Coloană: 1</span>
+                    <span id="lockedLinesInfo">Linii Blocate: 0</span>
+                </div>
+            </div>
+
+            <div class="bottom-panel">
+                <div class="io-panel">
+                    <h3>Input / Output</h3>
+                    <textarea id="ioArea" placeholder="Introdu datele de intrare aici. Output-ul va apărea după rulare." spellcheck="false"></textarea>
+                    <div class="console-actions">
+                        <button class="action-btn" onclick="clearIO()">🧼 Curăță</button>
+                        <button class="action-btn" onclick="saveOutputToFile()">📥 Salvează output ca fișier</button>
+                    </div>
+                </div>
+                <div id="assistantPanel" class="assistant-panel" style="display: none;">
+                    <div class="assistant-header">
+                        <h3>Asistent Gemini</h3>
+                    </div>
+                    <textarea id="assistantPrompt" placeholder="Întreabă asistentul Gemini despre cod sau erori..."></textarea>
+                    <button class="assistant-btn" onclick="askAssistant()">Întreabă AI</button>
+                    <div id="assistantResponse" class="assistant-response">Răspunsul va apărea aici.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="editor.js"></script>
+</body>
+</html>

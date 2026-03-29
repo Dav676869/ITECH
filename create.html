@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creează Proiect - iTECify</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="form-page create-page">
+        <div class="form-container">
+            <div class="form-header">
+                <button class="back-btn" onclick="goHome()">← Înapoi</button>
+                <h1>Creează Proiect Nou</h1>
+            </div>
+            <form id="createForm" onsubmit="handleCreateProject(event)">
+                <div class="form-group">
+                    <label for="projectName">Numele Proiectului:</label>
+                    <input type="text" id="projectName" name="projectName" required placeholder="Ex: MyApp">
+                </div>
+                <div class="form-group">
+                    <label for="creatorName">Numele Creatorului:</label>
+                    <input type="text" id="creatorName" name="creatorName" required placeholder="Ex: Alex">
+                </div>
+                <div class="form-group">
+                    <label for="projectPassword">Parola Proiectului:</label>
+                    <input type="password" id="projectPassword" name="projectPassword" required placeholder="Alege o parolă sigură">
+                </div>
+                <div class="form-group">
+                    <label for="programmingLanguage">Limbaj de Programare:</label>
+                    <select id="programmingLanguage" name="programmingLanguage" required>
+                        <option value="">-- Selectează limbajul --</option>
+                        <option value="cpp">C++</option>
+                        <option value="c">C</option>
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="java">Java</option>
+                        <option value="csharp">C#</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Creează Proiect și Mergi la Editor</button>
+            </form>
+            <div id="messageCreate" class="message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
